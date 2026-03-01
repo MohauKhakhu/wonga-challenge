@@ -1,0 +1,6 @@
+@Wonga.IdentityService_HostAddress = http://localhost:5263
+
+GET {{Wonga.IdentityService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: wonga-db
+    environment:
+      POSTGRES_USER: wonga
+      POSTGRES_PASSWORD: wonga_password
+      POSTGRES_DB: wonga_identity
+    ports:
+      - "5432:5432"
+    volumes:
+      - wonga_pgdata:/var/lib/postgresql/data
+
+  identity-service:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.IdentityService
+    container_name: wonga-identity-service
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__DefaultConnection=Host=postgres;Port=5432;Database=wonga_identity;Username=wonga;Password=wonga_password
+    ports:
+      - "5006:8080"
+    depends_on:
+      - postgres
+
+  api-gateway:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.ApiGateway
+    container_name: wonga-api-gateway
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+    ports:
+      - "5070:8080"
+    depends_on:
+      - identity-service
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: wonga-frontend
+    ports:
+      - "3000:80"
+
+volumes:
+  wonga_pgdata:

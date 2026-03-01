@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "jQsr5OD7iI0=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\IC The glen\\OneDrive - Jalusi Tech\\Desktop\\wonga challenge\\backend\\Wonga.ApiGateway\\Wonga.ApiGateway.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\IC The glen\\.nuget\\packages\\system.io.hashing\\8.0.0\\system.io.hashing.8.0.0.nupkg.sha512",
+    "C:\\Users\\IC The glen\\.nuget\\packages\\yarp.reverseproxy\\2.3.0\\yarp.reverseproxy.2.3.0.nupkg.sha512"
+  ],
+  "logs": []
+}

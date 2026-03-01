@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/backend/">
+    <Project Path="backend/Wonga.ApiGateway/Wonga.ApiGateway.csproj" />
+    <Project Path="backend/Wonga.IdentityService.Tests/Wonga.IdentityService.Tests.csproj" />
+    <Project Path="backend/Wonga.IdentityService/Wonga.IdentityService.csproj" />
+  </Folder>
+</Solution>
